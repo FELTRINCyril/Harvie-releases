@@ -1,0 +1,46 @@
+name: Poser une question
+description: Une question sur l'installation ou l'utilisation de Harvie.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **Ce message sera public.** Tout le monde peut lire les issues de ce dépôt.
+        > N'y collez **jamais** de mot de passe, de cookie ni de lien privé.
+
+        Avant de demander, la réponse est peut-être déjà dans les
+        [questions fréquentes du site](https://feltrincyril.github.io/Harvie-releases/#questions).
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Votre question
+    validations:
+      required: true
+
+  - type: input
+    id: version-harvie
+    attributes:
+      label: Version de Harvie (facultatif)
+      description: Dans Harvie, Réglages > À propos de Harvie.
+      placeholder: "1.0"
+    validations:
+      required: false
+
+  - type: input
+    id: version-ios
+    attributes:
+      label: Version d'iOS (facultatif)
+      placeholder: "iOS 26.7.3"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confidentialite
+    attributes:
+      label: Confidentialité
+      options:
+        - label: Je n'ai mis aucun mot de passe, cookie ni lien privé dans ce message.
+          required: true

@@ -1,0 +1,44 @@
+name: Proposer une idée ou une amélioration
+description: Une fonction qui manque, quelque chose à rendre plus simple.
+title: "[Idée] "
+labels: ["idee"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **Ce message sera public.** Tout le monde peut lire les issues de ce dépôt.
+        > N'y collez **jamais** de mot de passe, de cookie ni de lien privé.
+
+  - type: textarea
+    id: idee
+    attributes:
+      label: Votre idée
+      description: Ce que vous aimeriez pouvoir faire dans Harvie.
+    validations:
+      required: true
+
+  - type: textarea
+    id: pourquoi
+    attributes:
+      label: Pourquoi
+      description: Dans quelle situation cela vous servirait, et comment vous faites aujourd'hui.
+    validations:
+      required: false
+
+  - type: input
+    id: version-harvie
+    attributes:
+      label: Version de Harvie (facultatif)
+      description: Dans Harvie, Réglages > À propos de Harvie.
+      placeholder: "1.0"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confidentialite
+    attributes:
+      label: Confidentialité
+      options:
+        - label: Je n'ai mis aucun mot de passe, cookie ni lien privé dans ce message.
+          required: true

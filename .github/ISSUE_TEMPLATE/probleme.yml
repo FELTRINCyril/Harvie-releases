@@ -1,0 +1,104 @@
+name: Signaler un problème
+description: Quelque chose ne fonctionne pas comme prévu dans Harvie.
+title: "[Problème] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **Ce message sera public.** Tout le monde peut lire les issues de ce dépôt.
+        > N'y collez **jamais** de mot de passe, de cookie ni de lien privé (message, compte,
+        > lien de partage personnel), même dans une capture d'écran. Masquez-les avant d'envoyer.
+
+  - type: input
+    id: version-harvie
+    attributes:
+      label: Version de Harvie
+      description: Dans Harvie, Réglages > À propos de Harvie.
+      placeholder: "1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: version-ios
+    attributes:
+      label: Version d'iOS
+      description: Réglages > Général > Informations.
+      placeholder: "iOS 26.7.3"
+    validations:
+      required: true
+
+  - type: input
+    id: modele
+    attributes:
+      label: Modèle d'iPhone
+      description: Réglages > Général > Informations > Nom du modèle.
+      placeholder: "iPhone 16"
+    validations:
+      required: false
+
+  - type: input
+    id: site
+    attributes:
+      label: Site concerné
+      description: Le nom du site suffit. Un lien seulement s'il est public, jamais le lien d'un message, d'un compte ou d'un partage privé.
+      placeholder: "Vimeo"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: entree
+    attributes:
+      label: Par où le lien est arrivé
+      options:
+        - Lien collé dans Harvie
+        - Partager > Harvie
+        - Raccourcis ou Siri
+        - Extension Safari
+        - Sans rapport avec un lien
+    validations:
+      required: false
+
+  - type: textarea
+    id: ce-qui-sest-passe
+    attributes:
+      label: Ce qui s'est passé
+      description: Décrivez le problème, et le message d'erreur exact s'il y en a un.
+    validations:
+      required: true
+
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce qui était attendu
+    validations:
+      required: true
+
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire
+      description: Si vous savez comment faire réapparaître le problème.
+      placeholder: |
+        1. Ouvrir la page dans Safari
+        2. Toucher l'onglet Harvie
+        3. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: captures
+    attributes:
+      label: Captures d'écran (facultatif)
+      description: Glissez vos images ici. Vérifiez d'abord qu'aucun nom de compte, aucun message privé ni aucun lien privé n'y apparaît.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confidentialite
+    attributes:
+      label: Confidentialité
+      options:
+        - label: Je n'ai mis aucun mot de passe, cookie ni lien privé dans ce message.
+          required: true
