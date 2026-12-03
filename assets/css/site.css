@@ -137,6 +137,61 @@ ul, ol { padding: 0; list-style: none; }
   .nav-cta { margin-left: auto; }
 }
 
+/* ===== MAC / IPHONE SWITCH (same mechanism as the Projo site) ========== */
+/* Two views of the same page: the Mac app (data-view="mac") and the iPhone
+   app (data-view="iphone"). site.js shows one, from ?app=, else from the
+   device. Without JavaScript only the Mac view shows and the switch stays
+   hidden. */
+
+.switch { display: none; }
+.js .switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.switch-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-2);
+  border-radius: 999px;
+  transition: background-color 0.25s, color 0.25s;
+}
+.switch-opt:hover { color: var(--text); }
+.switch-opt[aria-current="true"] { background: var(--text); color: var(--bg); }
+.switch-opt svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.switch-nav { flex: none; }
+.switch-nav .switch-opt { font-size: 13px; font-weight: 600; padding: 4px 12px; }
+.switch-wrap { display: flex; justify-content: center; padding: clamp(28px, 4vw, 44px) var(--gutter) 0; }
+.switch-big .switch-opt { font-size: 16px; font-weight: 600; padding: 9px 22px 9px 18px; }
+
+/* Under 640 px the nav keeps the brand, the switch and its button. */
+@media (max-width: 640px) {
+  .js .switch-nav { margin-left: auto; }
+  .js .nav-cta { margin-left: 0; }
+  .nav-inner { gap: 12px; }
+}
+/* The big switch already sits under the nav: the nav one appears once it
+   has scrolled away (class set by site.js). */
+.js .switch-nav { opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+.js.switch-away .switch-nav { opacity: 1; visibility: visible; }
+
+.view .hero { padding-top: clamp(32px, 4vw, 56px); }
+
+/* The iPhone app is not published yet: "Bientôt" instead of a download. */
+.nav-soon { background: var(--surface-2); color: var(--text-2); cursor: default; }
+.nav-soon:hover { background: var(--surface-2); }
+.btn-soon {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  cursor: default;
+}
+
 /* ===== BUTTONS ========================================================= */
 
 .btn {
@@ -256,11 +311,11 @@ ul, ol { padding: 0; list-style: none; }
    while leaving at the top. CSS scroll-driven where supported, JS sets
    --tilt (1 to -1) elsewhere. */
 @media (prefers-reduced-motion: no-preference) {
-  .stage {
+  .stage, .mac-hero {
     transform: perspective(2000px) rotateX(calc(var(--tilt, 0) * 18deg)) scale(calc(1 - var(--tilt-abs, 0) * 0.08));
   }
   @supports (animation-timeline: view()) {
-    .stage {
+    .stage, .mac-hero {
       transform: none;
       animation: tilt-both linear both;
       animation-timeline: view();
@@ -863,47 +918,106 @@ ul, ol { padding: 0; list-style: none; }
   .vl-grid .ph-cell:nth-child(n+9) { display: none; }
 }
 
-/* ===== MAC ============================================================= */
+/* ===== MAC: main capture and feature captures ========================= */
+/* Real captures of the Mac app (assets/captures/mac-*). Window captures keep
+   their transparent corners: the drop-shadow filter follows them. */
 
-.mac { padding: clamp(80px, 11vw, 150px) var(--gutter) 0; }
-.mac-shot {
+.mac-hero {
+  position: relative;
   max-width: 1000px;
-  margin: clamp(40px, 6vw, 72px) auto 0;
+  margin: 0 auto;
+  transform-origin: 50% 50%;
 }
-/* The capture keeps the window's transparent corners: the shadow follows them. */
-.mac-shot img {
+.mac-hero img, .shot-img img, .ext-shot img {
   display: block;
   width: 100%;
   height: auto;
   filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55)) drop-shadow(0 10px 50px rgba(122, 92, 255, 0.25));
 }
-.mac-steps {
-  list-style: none;
+
+.shots {
   max-width: var(--max);
-  margin: clamp(40px, 6vw, 64px) auto 0;
-  padding: 0;
+  margin: clamp(56px, 8vw, 104px) auto 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: clamp(80px, 11vw, 150px);
 }
-.mac-steps li {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 24px;
-  border-radius: var(--radius-m);
-  background: var(--surface);
+/* One feature per row: text on one side, its capture on the other. */
+.shot {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
 }
-.mac-steps .step-n { flex: none; }
-.mac-steps p { font-size: 17px; color: var(--text-2); padding-top: 4px; }
-.mac-steps b { color: var(--text); }
+.shot-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.shot-flip .shot-text { order: 2; }
+.shot-text h3 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.shot-text p { margin-top: 14px; font-size: 18px; color: var(--text-2); text-wrap: pretty; }
+.shot-img { min-width: 0; }
+/* A web page capture has no window corners: round it. */
+.shot-page img { border-radius: 14px; }
+/* Wide capture: the text above, the capture across the whole width. */
+.shot-wide { grid-template-columns: minmax(0, 1fr); }
+.shot-wide .shot-text { max-width: 40em; margin: 0 auto; text-align: center; }
+.shot-wide .tile-icon { margin-left: auto; margin-right: auto; }
+/* Portrait captures (menu bar panel, Settings): narrower, centred. */
+.shot-tall { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.shot-tall .shot-img img { width: min(100%, 430px); margin: 0 auto; }
+.shot-tall .shot-img img.shot-narrow { width: min(100%, 340px); }
+.shots + .showcase-note { margin-top: clamp(40px, 5vw, 64px); }
+
+.tiles-mac { margin-top: clamp(80px, 11vw, 150px); }
+
 @media (max-width: 860px) {
-  .mac-steps { grid-template-columns: minmax(0, 1fr); }
+  .shot, .shot-flip, .shot-tall { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .shot-flip .shot-text { order: 0; }
 }
 
-/* The iPhone part comes after the Mac one: a section of its own. */
-.showcase { margin-top: clamp(96px, 14vw, 180px); }
-.showcase .section-head { position: relative; z-index: 1; margin-bottom: clamp(40px, 6vw, 72px); }
+/* Mac install: the Applications folder of step 2, wider Settings row of step 3. */
+.apps-folder { width: 64px; }
+.apps-folder path:first-child { fill: #4f8fe8; }
+.apps-a { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.setting-wide { width: min(300px, 100%); }
+
+/* Mac install: the Safari and Chrome extensions. */
+.ext { max-width: var(--max); margin: clamp(72px, 10vw, 120px) auto 0; }
+.ext-title {
+  text-align: center;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.ext-cards {
+  margin-top: clamp(32px, 5vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+}
+.ext-card {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  padding: clamp(28px, 3.4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.ext-card h4 { margin: 0; font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; letter-spacing: -0.02em; }
+.ext-card p { margin-top: 10px; font-size: 17px; color: var(--text-2); }
+.ext-vis { flex: 1; min-height: 160px; display: flex; align-items: center; justify-content: center; }
+.ext-card-shot { flex-direction: row; align-items: center; gap: clamp(24px, 3vw, 40px); }
+.ext-shot { flex: none; width: min(42%, 280px); }
+@media (max-width: 860px) {
+  .ext-cards { grid-template-columns: minmax(0, 1fr); }
+  .ext-card-shot { flex-direction: column; align-items: stretch; }
+  .ext-shot { width: min(100%, 320px); margin: 0 auto; }
+}
 
 /* ===== INSTALL ========================================================= */
 
@@ -1329,6 +1443,9 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; }
   .js [data-reveal] .drag-arrow { animation: dash 1.2s linear infinite paused; }
   .js [data-reveal].in .drag-arrow { animation-play-state: running; }
   @keyframes dash { to { stroke-dashoffset: -20; } }
+
+  .js [data-reveal] .shot-img { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.9s; }
+  .js [data-reveal]:not(.in) .shot-img { transform: translateY(28px); opacity: 0; }
 
   .vsh-edge i { animation: nudge 2.4s ease-in-out infinite; }
   @keyframes nudge { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(-6px); } }
