@@ -15,7 +15,7 @@ body:
     id: version-harvie
     attributes:
       label: Version de Harvie
-      description: Dans Harvie, Réglages > À propos de Harvie.
+      description: "Sur Mac : Réglages > Général > Application. Sur iPhone : Réglages > À propos de Harvie."
       placeholder: "1.0"
     validations:
       required: true
@@ -23,18 +23,18 @@ body:
   - type: input
     id: version-ios
     attributes:
-      label: Version d'iOS
-      description: Réglages > Général > Informations.
-      placeholder: "iOS 26.7.3"
+      label: Version de macOS ou d'iOS
+      description: "Mac : menu Pomme > À propos de ce Mac. iPhone : Réglages > Général > Informations."
+      placeholder: "macOS 26"
     validations:
       required: true
 
   - type: input
     id: modele
     attributes:
-      label: Modèle d'iPhone
-      description: Réglages > Général > Informations > Nom du modèle.
-      placeholder: "iPhone 16"
+      label: Modèle de Mac ou d'iPhone
+      description: "Mac : menu Pomme > À propos de ce Mac. iPhone : Réglages > Général > Informations > Nom du modèle."
+      placeholder: "MacBook Air M3"
     validations:
       required: false
 
@@ -53,9 +53,11 @@ body:
       label: Par où le lien est arrivé
       options:
         - Lien collé dans Harvie
+        - Bouton Coller ou barre des menus (Mac)
         - Partager > Harvie
         - Raccourcis ou Siri
         - Extension Safari
+        - Extension Chrome (Mac)
         - Sans rapport avec un lien
     validations:
       required: false

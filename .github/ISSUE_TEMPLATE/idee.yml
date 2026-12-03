@@ -30,7 +30,7 @@ body:
     id: version-harvie
     attributes:
       label: Version de Harvie (facultatif)
-      description: Dans Harvie, Réglages > À propos de Harvie.
+      description: "Sur Mac : Réglages > Général > Application. Sur iPhone : Réglages > À propos de Harvie."
       placeholder: "1.0"
     validations:
       required: false

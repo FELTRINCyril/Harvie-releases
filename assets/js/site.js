@@ -12,25 +12,26 @@
   var REPO = "FELTRINCyril/Harvie-releases";
   var TRUSTED = /^https:\/\/github\.com\/FELTRINCyril\/Harvie-releases\//i;
 
-  // ===== Visitors who are not on an iPhone ===============================
-  // On a computer the .ipa link stays direct (the file can be installed from
-  // there); on Android it would be useless, so the release page is kept.
+  // ===== Visitors who are not on a Mac ==================================
+  // Harvie exists on the Mac (the .dmg); the iPhone version is coming. Away
+  // from a Mac the .dmg is useless: the links keep the release page.
   var platform = (function platformNote() {
     var ua = navigator.userAgent || "";
     var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; // iPadOS
     var text = null;
-    var useless = false;
+    var useless = true;
     if (/iPhone|iPod/.test(ua)) {
-      text = null;
+      text = "Harvie pour iPhone arrive bientôt. Pour l'instant, Harvie est disponible sur Mac.";
     } else if (/iPad/.test(ua) || touchMac) {
-      text = "Harvie est pensé pour l'iPhone.";
+      text = "Harvie est disponible sur Mac, et bientôt sur iPhone.";
     } else if (/Android/.test(ua)) {
-      text = "Harvie est une app pour iPhone, il n'existe pas de version Android.";
-      useless = true;
+      text = "Harvie est une app pour Mac, et bientôt pour iPhone : il n'existe pas de version Android.";
     } else if (/Macintosh|Mac OS X/.test(ua)) {
-      text = "Harvie est une app pour iPhone : le fichier s'installe sur l'iPhone avec AltStore ou SideStore. Une version pour Mac viendra plus tard.";
+      useless = false;
     } else if (/Windows|CrOS|Linux/.test(ua)) {
-      text = "Harvie est une app pour iPhone : le fichier s'installe sur l'iPhone avec AltStore ou SideStore.";
+      text = "Harvie est une app pour Mac (macOS 26) : il n'existe pas de version pour Windows ni Linux.";
+    } else {
+      useless = false;
     }
     if (text) {
       document.querySelectorAll(".js-platform-note").forEach(function (note) {
@@ -41,41 +42,8 @@
     return { useless: useless };
   })();
 
-  // ===== Download button: always the latest .ipa =========================
-  // The file name changes with every version (Harvie-<version>-<build>.ipa),
-  // so it is read from the GitHub API. If the API fails (offline, rate limit
-  // of 60 requests per hour and per address), the links keep their fallback:
-  // the latest release page on GitHub. No version is ever written in the page.
-  // While nothing is published, GitHub answers 404: the page says so.
-  var API = "https://api.github.com/repos/" + REPO + "/releases/latest";
-  var CACHE_KEY = "harvie-latest-v1";
-  var CACHE_MS = 10 * 60 * 1000;
-  var IPA = /^Harvie-(.+)-(\d+)\.ipa$/;
-
-  function isRelease(r) {
-    return !!r && typeof r.version === "string" && /^[0-9][0-9A-Za-z.]*$/.test(r.version) &&
-      typeof r.url === "string" && typeof r.size === "number" && r.size > 0 && isFinite(r.size);
-  }
-
-  function readCache() {
-    try {
-      var data = JSON.parse(window.localStorage.getItem(CACHE_KEY) || "null");
-      return data && Date.now() - data.at < CACHE_MS && isRelease(data.release) ? data.release : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function writeCache(release) {
-    try {
-      window.localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), release: release }));
-    } catch (e) {
-      /* private mode or storage disabled: no cache, nothing else changes */
-    }
-  }
-
-  // GET a GitHub API URL as JSON, with a timeout. Shared with versions.js.
-  // A failed answer carries its HTTP status (error.status).
+  // GET a GitHub API URL as JSON, with a timeout. A failed answer carries
+  // its HTTP status (error.status).
   function githubJSON(url) {
     var controller = "AbortController" in window ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
@@ -96,59 +64,23 @@
       .finally(function () { if (timer) clearTimeout(timer); });
   }
 
-  function fetchLatest() {
-    var cached = readCache();
-    if (cached) return Promise.resolve(cached);
-    return githubJSON(API).then(function (json) {
-      var asset = (json.assets || []).filter(function (a) { return IPA.test(a.name); })[0];
-      if (!asset) throw new Error("GitHub API: no Harvie .ipa in the latest release");
-      var match = IPA.exec(asset.name);
-      var release = { version: match[1], build: match[2], size: asset.size, url: asset.browser_download_url };
-      if (!isRelease(release)) throw new Error("GitHub API: unexpected release data");
-      writeCache(release);
-      return release;
-    });
-  }
-
   function megabytes(bytes) {
     // Binary megabytes: 156 680 061 bytes are shown as 149 Mo. Plain digits,
     // no locale grouping (it would insert a non-breaking space).
     return String(Math.round(bytes / 1048576));
   }
 
-  function applyRelease(release) {
-    if (!TRUSTED.test(release.url)) return;
-    if (!platform.useless) {
-      document.querySelectorAll(".js-download").forEach(function (link) { link.href = release.url; });
-    }
-    document.querySelectorAll(".js-download-meta").forEach(function (meta) {
-      meta.textContent = "Version " + release.version + " - " + megabytes(release.size) + " Mo";
-    });
-    document.querySelectorAll(".js-notes").forEach(function (link) {
-      link.href = "versions.html#v" + release.version;
-      link.textContent = "Notes de la version " + release.version;
-    });
-  }
-
-  // Nothing published yet: the links keep the releases page, the line under
-  // the button says it plainly.
-  function noReleaseYet() {
-    document.querySelectorAll(".js-download-meta").forEach(function (meta) {
-      meta.textContent = "Première version bientôt disponible";
-    });
-  }
-
-  if ("fetch" in window && "Promise" in window && document.querySelector(".js-download, .js-notes")) {
-    fetchLatest().then(applyRelease).catch(function (error) {
-      if (error && error.status === 404) { noReleaseYet(); return; }
-      // Fallback already in place in the HTML; keep a trace for debugging.
-      if (window.console) console.info("Harvie: fallback to the releases page.", error && error.message);
-    });
-  }
-
-  // ===== Every release (versions page and feedback form) =================
+  // ===== Every release (download buttons, versions page, feedback form) ===
+  // One request for everything: the list of releases, newest first. A Mac
+  // release carries Harvie-<version>.dmg, an iPhone one
+  // Harvie-<version>-<build>.ipa. If the API fails (offline, rate limit of
+  // 60 requests per hour and per address), the links keep their fallback:
+  // the latest release page on GitHub. No version is ever written in the page.
   var RELEASES = "https://api.github.com/repos/" + REPO + "/releases?per_page=100";
-  var RELEASES_KEY = "harvie-releases-v1";
+  var RELEASES_KEY = "harvie-releases-v2";
+  var CACHE_MS = 10 * 60 * 1000;
+  var IPA = /^Harvie-(.+)-(\d+)\.ipa$/;
+  var DMG = /^Harvie-(.+)\.dmg$/;
 
   function parseVersion(tag) {
     var m = /^v?(\d+(?:\.\d+)*)(?:-(\d+))?$/.exec(tag || "");
@@ -167,26 +99,37 @@
     return (Number(b.build) || 0) - (Number(a.build) || 0);
   }
 
+  function fileOf(assets, pattern) {
+    var asset = (assets || []).filter(function (a) {
+      return pattern.test(a.name) && TRUSTED.test(a.browser_download_url) && typeof a.size === "number" && a.size > 0;
+    })[0];
+    return asset ? { url: asset.browser_download_url, size: asset.size, name: asset.name } : null;
+  }
+
   function shapeReleases(json) {
     if (!Array.isArray(json)) throw new Error("GitHub API: unexpected list");
     return json.filter(function (r) { return !r.draft && !r.prerelease; }).map(function (r) {
       var v = parseVersion(r.tag_name);
       if (!v) return null;
-      var asset = (r.assets || []).filter(function (a) { return IPA.test(a.name) && TRUSTED.test(a.browser_download_url) && typeof a.size === "number"; })[0];
       return {
         version: v.version,
         build: v.build,
         date: r.published_at,
         body: typeof r.body === "string" ? r.body : "",
         page: typeof r.html_url === "string" && TRUSTED.test(r.html_url) ? r.html_url : "",
-        ipa: asset ? { url: asset.browser_download_url, size: asset.size, name: asset.name } : null
+        ipa: fileOf(r.assets, IPA),
+        dmg: fileOf(r.assets, DMG)
       };
     }).filter(Boolean).sort(compareVersions);
   }
 
+  function validFile(f) {
+    return f === null || (!!f && TRUSTED.test(f.url) && typeof f.size === "number" && isFinite(f.size) && typeof f.name === "string");
+  }
+
   function validRelease(r) {
-    return !!r && typeof r.version === "string" && typeof r.body === "string" && typeof r.page === "string" &&
-      (r.ipa === null || (TRUSTED.test(r.ipa.url) && typeof r.ipa.size === "number" && isFinite(r.ipa.size)));
+    return !!r && typeof r.version === "string" && /^[0-9][0-9A-Za-z.]*$/.test(r.version) &&
+      typeof r.body === "string" && typeof r.page === "string" && validFile(r.ipa) && validFile(r.dmg);
   }
 
   var releasesPromise = null;
@@ -209,6 +152,39 @@
 
   // For versions.js (same origin, loaded after this file).
   window.Harvie = { loadReleases: loadReleases, megabytes: megabytes, useless: platform.useless, REPO: REPO };
+
+  // ===== Download buttons: the latest .dmg ================================
+  function applyDownloads(list) {
+    var mac = list.filter(function (r) { return r.dmg; })[0];
+    if (!mac) { noReleaseYet(); return; }
+    document.querySelectorAll(".js-download-mac").forEach(function (link) {
+      // Away from a Mac: the release page (notes, file) rather than the file.
+      link.href = platform.useless && mac.page ? mac.page : mac.dmg.url;
+    });
+    document.querySelectorAll(".js-download-meta-mac").forEach(function (meta) {
+      meta.textContent = "Version " + mac.version + " - " + megabytes(mac.dmg.size) + " Mo";
+    });
+    document.querySelectorAll(".js-notes").forEach(function (link) {
+      link.href = "versions.html#v" + mac.version;
+      link.textContent = "Notes de la version " + mac.version;
+    });
+  }
+
+  // Nothing published yet: the links keep the releases page, the line under
+  // the button says it plainly.
+  function noReleaseYet() {
+    document.querySelectorAll(".js-download-meta-mac").forEach(function (meta) {
+      meta.textContent = "Première version bientôt disponible";
+    });
+  }
+
+  if ("fetch" in window && "Promise" in window && document.querySelector(".js-download-mac, .js-notes")) {
+    loadReleases().then(applyDownloads).catch(function (error) {
+      if (error && error.status === 404) { noReleaseYet(); return; }
+      // Fallback already in place in the HTML; keep a trace for debugging.
+      if (window.console) console.info("Harvie: fallback to the releases page.", error && error.message);
+    });
+  }
 
   // ===== FAQ accordion: one answer open at a time =========================
   var questions = [];
@@ -235,18 +211,20 @@
   // GitHub account (a static page cannot hold a secret token). The visitor
   // fills the form here, then GitHub opens the new issue already filled in.
 
-  // iOS versions offered in the list, newest first. Same list as the Projo
-  // site (source: Apple security releases, support.apple.com/en-us/100100,
-  // read on 20/11/2026). Harvie needs iOS 26. Add each new release at the top
-  // of its group; a new major version gets a new group on top.
+  // System versions offered in the list, newest first: macOS by major
+  // version only (Harvie for Mac needs macOS 26), then iOS, same list as the
+  // Projo site (source: Apple security releases,
+  // support.apple.com/en-us/100100, read on 20/11/2026). Add each new release
+  // at the top of its group; a new major version gets a new group on top.
   var IOS = [
-    { label: "iOS 27", versions: ["27.2.1", "27.2", "27.1", "27.0.1", "27"] },
-    { label: "iOS 26", versions: ["26.7.3", "26.7.2", "26.7.1", "26.7", "26.6.2", "26.6.1", "26.6", "26.5.2", "26.5.1", "26.5", "26.4.2", "26.4.1", "26.4", "26.3.1", "26.3", "26.2.1", "26.2", "26.1", "26.0.1", "26"] }
+    { label: "macOS", prefix: "macOS ", versions: ["27", "26"] },
+    { label: "iOS 27", prefix: "iOS ", versions: ["27.2.1", "27.2", "27.1", "27.0.1", "27"] },
+    { label: "iOS 26", prefix: "iOS ", versions: ["26.7.3", "26.7.2", "26.7.1", "26.7", "26.6.2", "26.6.1", "26.6", "26.5.2", "26.5.1", "26.5", "26.4.2", "26.4.1", "26.4", "26.3.1", "26.3", "26.2.1", "26.2", "26.1", "26.0.1", "26"] }
   ];
 
   // Field ids are those of .github/ISSUE_TEMPLATE/*.yml: GitHub fills its
   // issue form from query parameters named after them.
-  var VERSION_FIELD = { id: "version-harvie", type: "harvie", label: "Version de Harvie", hint: "Dans Harvie, Réglages > À propos de Harvie." };
+  var VERSION_FIELD = { id: "version-harvie", type: "harvie", label: "Version de Harvie", hint: "Sur Mac : Réglages > Général > Application. Sur iPhone : Réglages > À propos de Harvie." };
   var FORMS = {
     probleme: {
       title: "Signaler un problème",
@@ -255,10 +233,10 @@
       fields: [
         { id: "title", label: "En une phrase", required: true, placeholder: "Le téléchargement échoue sur un site" },
         { id: "version-harvie", type: "harvie", label: VERSION_FIELD.label, hint: VERSION_FIELD.hint, required: true },
-        { id: "version-ios", type: "system", label: "Version d'iOS", hint: "Réglages > Général > Informations." },
-        { id: "modele", label: "Modèle d'iPhone (facultatif)", hint: "Réglages > Général > Informations > Nom du modèle.", placeholder: "iPhone 16" },
+        { id: "version-ios", type: "system", label: "Version de macOS ou d'iOS", hint: "Mac : menu Pomme > À propos de ce Mac. iPhone : Réglages > Général > Informations." },
+        { id: "modele", label: "Modèle de Mac ou d'iPhone (facultatif)", hint: "Mac : menu Pomme > À propos de ce Mac. iPhone : Réglages > Général > Informations > Nom du modèle.", placeholder: "MacBook Air M3" },
         { id: "site", label: "Site concerné (facultatif)", hint: "Le nom du site suffit. Un lien seulement s'il est public : jamais le lien d'un message, d'un compte ou d'un partage privé.", placeholder: "Vimeo" },
-        { id: "entree", type: "choice", label: "Par où le lien est arrivé", options: ["Non précisé", "Lien collé dans Harvie","Partager > Harvie", "Raccourcis ou Siri", "Extension Safari", "Sans rapport avec un lien"] },
+        { id: "entree", type: "choice", label: "Par où le lien est arrivé", options: ["Non précisé", "Lien collé dans Harvie", "Bouton Coller ou barre des menus (Mac)", "Partager > Harvie", "Raccourcis ou Siri", "Extension Safari", "Extension Chrome (Mac)", "Sans rapport avec un lien"] },
         { id: "ce-qui-sest-passe", label: "Ce qui s'est passé", hint: "Et le message d'erreur exact s'il y en a un.", required: true, area: true },
         { id: "attendu", label: "Ce qui était attendu", required: true, area: true },
         { id: "etapes", label: "Étapes pour reproduire (facultatif)", area: true, placeholder: "1. Ouvrir la page dans Safari\n2. Toucher l'onglet Harvie\n3. Choisir la vidéo principale" }
@@ -284,7 +262,7 @@
         { id: "title", label: "En une phrase", required: true, placeholder: "Comment se connecter à un site ?" },
         { id: "question", label: "Votre question", required: true, area: true },
         { id: "version-harvie", type: "harvie", label: VERSION_FIELD.label, hint: VERSION_FIELD.hint },
-        { id: "version-ios", type: "system", label: "Version d'iOS", hint: "Réglages > Général > Informations." }
+        { id: "version-ios", type: "system", label: "Version de macOS ou d'iOS", hint: "Mac : menu Pomme > À propos de ce Mac. iPhone : Réglages > Général > Informations." }
       ]
     }
   };
@@ -356,7 +334,7 @@
         input = el("select", { id: inputId, name: f.id });
         IOS.forEach(function (group) {
           var g = el("optgroup", { label: group.label });
-          group.versions.forEach(function (v) { g.appendChild(option("iOS " + v)); });
+          group.versions.forEach(function (v) { g.appendChild(option(group.prefix + v)); });
           input.appendChild(g);
         });
         input.appendChild(option(OTHER_SYSTEM));
@@ -480,7 +458,7 @@
     loadReleases().then(function (list) {
       if (!list.length) throw new Error("no release");
       select.textContent = "";
-      var latest = list.filter(function (r) { return r.ipa; })[0] || list[0];
+      var latest = list.filter(function (r) { return r.ipa || r.dmg; })[0] || list[0];
       list.forEach(function (r) {
         var value = r.version + (r.build ? " (" + r.build + ")" : "");
         select.appendChild(option(value, value + (r === latest ? " - dernière version" : "")));

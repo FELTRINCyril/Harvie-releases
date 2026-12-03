@@ -1,5 +1,5 @@
 // Harvie site: the "Toutes les versions" page. Reads every release from the
-// GitHub API and shows its notes here, with its .ipa when it has one.
+// GitHub API and shows its notes here, with its .dmg (Mac) or .ipa (iPhone).
 // The notes are Markdown written in each GitHub release; they are rendered
 // by the small converter below, which only creates elements and text nodes
 // (never innerHTML), so nothing in a release body can inject markup.
@@ -126,14 +126,14 @@
   function render(list) {
     if (!list.length) { renderEmpty(); return; }
     box.textContent = "";
-    var latest = list.filter(function (r) { return r.ipa; })[0];
+    var latest = list.filter(function (r) { return r.dmg || r.ipa; })[0];
     list.forEach(function (r) {
       var art = el("article", "release");
       art.id = "v" + r.version;
       var head = el("header", "release-head");
       head.appendChild(el("h2", null, "Harvie " + r.version));
       if (r === latest) head.appendChild(el("span", "release-tag", "Dernière version"));
-      else if (!r.ipa) head.appendChild(el("span", "release-tag is-old", "Historique"));
+      else if (!r.dmg && !r.ipa) head.appendChild(el("span", "release-tag is-old", "Historique"));
       var meta = frenchDate(r.date);
       if (r.build) meta = (meta ? meta + " - " : "") + "build " + r.build;
       head.appendChild(el("p", "release-date", meta));
@@ -143,17 +143,19 @@
       notes.appendChild(renderMarkdown(r.body, "Harvie " + r.version));
       art.appendChild(notes);
 
-      if (r.ipa) {
+      [[r.dmg, "pour Mac"], [r.ipa, "pour iPhone"]].forEach(function (pair) {
+        var file = pair[0];
+        if (!file) return;
         var foot = el("div", "release-foot");
         var a = el("a", "btn btn-primary");
-        // On Android the file is useless: open the release page instead.
-        a.href = H.useless && r.page ? r.page : r.ipa.url;
+        // Away from a Mac the .dmg is useless: open the release page instead.
+        a.href = pair[1] === "pour Mac" && H.useless && r.page ? r.page : file.url;
         a.appendChild(downloadIcon());
-        a.appendChild(document.createTextNode("Télécharger la " + r.version));
+        a.appendChild(document.createTextNode("Télécharger la " + r.version + " " + pair[1]));
         foot.appendChild(a);
-        foot.appendChild(el("span", "release-size", r.ipa.name + " - " + H.megabytes(r.ipa.size) + " Mo"));
+        foot.appendChild(el("span", "release-size", file.name + " - " + H.megabytes(file.size) + " Mo"));
         art.appendChild(foot);
-      }
+      });
       box.appendChild(art);
     });
     // The notes arrive after the first paint: honour #v1.0 links now.

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Harvie - Vidéos, sons et photos sur iPhone</title>
-  <meta name="description" content="Harvie télécharge les vidéos, les sons et les photos de plus de 1800 sites, directement sur votre iPhone. Extension Safari, partage, Raccourcis. Sans compte, sans publicité, sans pisteur.">
+  <title>Harvie - Vidéos, sons et photos sur Mac et iPhone</title>
+  <meta name="description" content="Harvie télécharge les vidéos, les sons et les photos de plus de 1800 sites, sur votre Mac, et bientôt sur votre iPhone. Extensions Safari et Chrome. Sans compte, sans publicité, sans pisteur.">
   <meta name="theme-color" content="#0b0916">
   <meta name="color-scheme" content="dark">
 
@@ -17,8 +17,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Harvie">
-  <meta property="og:title" content="Harvie - Vidéos, sons et photos sur iPhone">
-  <meta property="og:description" content="Gardez ce que vous regardez. Les vidéos, les sons et les photos de plus de 1800 sites, sur votre iPhone.">
+  <meta property="og:title" content="Harvie - Vidéos, sons et photos sur Mac et iPhone">
+  <meta property="og:description" content="Gardez ce que vous regardez. Les vidéos, les sons et les photos de plus de 1800 sites, sur votre Mac, et bientôt sur votre iPhone.">
   <meta property="og:url" content="https://feltrincyril.github.io/Harvie-releases/">
   <meta property="og:image" content="https://feltrincyril.github.io/Harvie-releases/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -41,12 +41,12 @@
       </a>
       <nav aria-label="Sections">
         <ul class="nav-links">
+          <li><a href="#mac">Mac</a></li>
           <li><a href="#fonctionnalites">Fonctionnalités</a></li>
-          <li><a href="#installation">Installation</a></li>
           <li><a href="#questions">Questions</a></li>
         </ul>
       </nav>
-      <a class="nav-cta js-download" href="https://github.com/FELTRINCyril/Harvie-releases/releases/latest">Télécharger</a>
+      <a class="nav-cta js-download-mac" href="https://github.com/FELTRINCyril/Harvie-releases/releases/latest">Télécharger</a>
     </div>
   </header>
 
@@ -56,21 +56,47 @@
     <section class="hero" aria-labelledby="titre-hero">
       <img class="hero-icon" src="assets/img/harvie-icon.svg" alt="" width="96" height="96">
       <h1 id="titre-hero">Gardez ce que vous regardez.</h1>
-      <p class="hero-sub">Harvie télécharge les vidéos, les sons et les photos de plus de 1800 sites, directement sur votre iPhone. Sans compte, sans publicité, sans pisteur.</p>
+      <p class="hero-sub">Harvie télécharge les vidéos, les sons et les photos de plus de 1800 sites, directement sur votre Mac. Bientôt sur iPhone. Sans compte, sans publicité, sans pisteur.</p>
 
       <div class="download">
-        <a class="btn btn-primary js-download" href="https://github.com/FELTRINCyril/Harvie-releases/releases/latest">
+        <a class="btn btn-primary js-download-mac" href="https://github.com/FELTRINCyril/Harvie-releases/releases/latest">
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
-          Télécharger pour iPhone
+          Télécharger pour Mac
         </a>
-        <p class="download-meta js-download-meta">Dernière version sur GitHub</p>
-        <p class="download-req">iOS 26 - iPhone - Gratuit - <a href="#installation">Installation avec AltStore ou SideStore</a></p>
+        <p class="download-meta js-download-meta-mac">Dernière version sur GitHub</p>
+        <p class="download-req">macOS 26 - Gratuit - <a href="#mac">Installation</a> - Version iPhone bientôt disponible</p>
         <p class="platform-note js-platform-note" hidden></p>
       </div>
     </section>
 
-    <!-- ===== VISUEL PRINCIPAL (maquette HTML/CSS, voir assets/captures/README.md) ===== -->
-    <section class="showcase" aria-label="Aperçu de l'application">
+    <!-- ===== MAC (captures réelles, voir assets/captures/README.md) ===== -->
+    <section class="mac" id="mac" aria-labelledby="titre-mac">
+      <div class="section-head">
+        <h2 id="titre-mac"><span class="line">Sur votre Mac.</span> <span class="line">Un lien, un clic.</span></h2>
+        <p>Copiez un lien, cliquez sur "Coller" : la vidéo, le son ou les photos arrivent dans Téléchargements/Harvie. Aussi depuis la barre des menus, avec <span class="nw">Commande Majuscule D</span>, ou depuis les extensions Safari et Chrome (Chrome : installation en mode développeur, guidée dans Réglages).</p>
+      </div>
+      <figure class="mac-shot" data-reveal>
+        <picture>
+          <source srcset="assets/captures/mac-liste-sombre.avif" type="image/avif">
+          <source srcset="assets/captures/mac-liste-sombre.webp" type="image/webp">
+          <img src="assets/captures/mac-liste-sombre.png" width="1720" height="1080" loading="lazy" alt="La fenêtre de Harvie sur Mac, en apparence sombre : deux films en cours de téléchargement et un terminé.">
+        </picture>
+        <figcaption class="showcase-note">Capture réelle. Films libres de la Blender Foundation (CC BY).</figcaption>
+      </figure>
+      <ol class="mac-steps">
+        <li data-reveal><span class="step-n" aria-hidden="true">1</span><p><b>Téléchargez</b> le fichier .dmg de Harvie et ouvrez-le.</p></li>
+        <li data-reveal><span class="step-n" aria-hidden="true">2</span><p><b>Glissez Harvie</b> dans le dossier Applications, puis ouvrez-le.</p></li>
+        <li data-reveal><span class="step-n" aria-hidden="true">3</span><p><b>C'est tout.</b> Les nouvelles versions s'installent ensuite d'elles-mêmes, quand vous quittez Harvie.</p></li>
+      </ol>
+      <p class="install-after">Harvie est signé et vérifié par Apple. <span class="nw">macOS 26</span> ou plus récent est nécessaire.</p>
+    </section>
+
+    <!-- ===== IPHONE (bientôt ; captures réelles et maquette, voir assets/captures/README.md) ===== -->
+    <section class="showcase" id="iphone" aria-labelledby="titre-iphone">
+      <div class="section-head">
+        <h2 id="titre-iphone"><span class="line">Bientôt sur iPhone.</span></h2>
+        <p>La même récolte dans la poche : un lien collé, "Partager &gt; Harvie" depuis une autre app, Raccourcis, ou l'onglet de l'extension Safari.</p>
+      </div>
       <div class="glow" aria-hidden="true"></div>
       <figure class="stage js-tilt" role="img" aria-label="Trois écrans d'iPhone. À gauche, une page dans Safari avec la liste de ses médias ouverte par l'extension Harvie. Au centre, les téléchargements en cours de Harvie, sous le bandeau Un lien est copié. À droite, la bibliothèque en grille, avec ses dossiers.">
 
@@ -135,7 +161,7 @@
     <section class="features" id="fonctionnalites" aria-labelledby="titre-fonctionnalites">
       <div class="section-head">
         <h2 id="titre-fonctionnalites"><span class="line">Vu en ligne.</span> <span class="line">Gardé sur votre iPhone.</span></h2>
-        <p>Une vidéo, un son, une galerie de photos : Harvie les récupère dans la qualité de votre choix et les range dans Photos ou dans Fichiers.</p>
+        <p>Bientôt sur iPhone : une vidéo, un son, une galerie de photos, récupérés dans la qualité de votre choix et rangés dans Photos ou dans Fichiers.</p>
       </div>
 
       <div class="tiles">
@@ -317,7 +343,7 @@
       </div>
 
       <div class="soon" data-reveal>
-        <h3 class="soon-title">Rien ne sort de votre iPhone</h3>
+        <h3 class="soon-title">Rien ne sort de chez vous</h3>
         <ul class="soon-list soon-brand">
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.2 9.5 6-.5.9-1.6 2.4-3.2 3.7M6.6 7.6C4.6 8.9 3.2 10.8 2.5 12c1 1.8 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/></svg>
@@ -335,11 +361,11 @@
       </div>
 
       <div class="soon" data-reveal>
-        <h3 class="soon-title">Plus tard</h3>
+        <h3 class="soon-title">Bientôt</h3>
         <ul class="soon-list">
           <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V16H5zM2.5 19h19"/></svg>
-            <span><b>Harvie sur Mac</b>La même app, sur votre Mac.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            <span><b>Harvie sur iPhone</b>L'app pour iPhone, avec son extension Safari, le partage et Raccourcis, arrive bientôt.</span>
           </li>
         </ul>
       </div>
@@ -348,8 +374,8 @@
     <!-- ===== INSTALLATION ===== -->
     <section class="install" id="installation" aria-labelledby="titre-installation">
       <div class="section-head">
-        <h2 id="titre-installation">Installé en trois gestes.</h2>
-        <p>Harvie n'est pas sur l'App Store. Il s'installe avec AltStore ou SideStore, qui le signent avec votre identifiant Apple. <span class="nw">iOS 26</span> est nécessaire.</p>
+        <h2 id="titre-installation">Sur iPhone, installé en trois gestes.</h2>
+        <p>La version iPhone arrive bientôt. Elle ne sera pas sur l'App Store : elle s'installera avec AltStore ou SideStore, qui la signent avec votre identifiant Apple. <span class="nw">iOS 26</span> sera nécessaire.</p>
       </div>
 
       <ol class="steps">
@@ -405,27 +431,27 @@
         <div class="qa">
           <h3><button type="button" aria-expanded="true" aria-controls="r2" id="q2"><span class="qa-q">Mes données sont-elles envoyées quelque <span class="nw">part ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
           <div class="qa-body" id="r2" role="region" aria-labelledby="q2">
-            <p>Rien n'est envoyé au développeur de Harvie : pas de compte Harvie à créer, pas de serveur, pas de publicité, pas de mesure d'audience. Rien n'est enregistré sur les pages que vous visitez : l'extension Safari ne fait rien tant que vous ne touchez pas son onglet.</p>
-            <p>Harvie se connecte aux sites dont vous téléchargez quelque chose, à ceux où vous vous connectez dans Réglages &gt; Comptes, et à GitHub et PyPI pour mettre à jour son moteur. Vos téléchargements, votre historique et vos connexions restent sur votre iPhone.</p>
+            <p>Rien n'est envoyé au développeur de Harvie : pas de compte Harvie à créer, pas de serveur, pas de publicité, pas de mesure d'audience. Rien n'est enregistré sur les pages que vous visitez : les extensions Safari et Chrome ne font rien tant que vous ne les ouvrez pas.</p>
+            <p>Harvie se connecte aux sites dont vous téléchargez quelque chose, à ceux où vous vous connectez dans Réglages &gt; Comptes, à GitHub et PyPI pour mettre à jour son moteur, et, sur Mac, au site de Harvie pour savoir si une nouvelle version existe. Vos téléchargements, votre historique et vos connexions restent sur votre Mac ou votre iPhone.</p>
           </div>
         </div>
         <div class="qa">
           <h3><button type="button" aria-expanded="true" aria-controls="r3" id="q3"><span class="qa-q">Comment mettre à <span class="nw">jour ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
           <div class="qa-body" id="r3" role="region" aria-labelledby="q3">
-            <p>L'app : téléchargez le fichier de la nouvelle version, sur la page <a href="versions.html">Toutes les versions</a>, et ouvrez-le avec AltStore ou SideStore, comme la première fois.</p>
+            <p>Sur Mac, Harvie se met à jour tout seul : il télécharge chaque nouvelle version et l'installe quand vous le quittez (Réglages &gt; Général &gt; Application). Les versions sont aussi sur la page <a href="versions.html">Toutes les versions</a>.</p>
             <p>Le moteur (yt-dlp et gallery-dl) : Harvie s'en occupe. Réglages &gt; Moteur permet aussi de lancer une recherche ou de couper la mise à jour automatique.</p>
           </div>
         </div>
         <div class="qa">
-          <h3><button type="button" aria-expanded="true" aria-controls="r4" id="q4"><span class="qa-q">Sur quel <span class="nw">iPhone ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <h3><button type="button" aria-expanded="true" aria-controls="r4" id="q4"><span class="qa-q">Sur quel <span class="nw">appareil ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
           <div class="qa-body" id="r4" role="region" aria-labelledby="q4">
-            <p>Un iPhone sous iOS 26 ou plus récent. Une version pour Mac viendra plus tard.</p>
+            <p>Un Mac sous macOS 26 ou plus récent. La version iPhone, pour iOS 26 ou plus récent, arrive bientôt.</p>
           </div>
         </div>
         <div class="qa">
           <h3><button type="button" aria-expanded="true" aria-controls="r5" id="q5"><span class="qa-q">Comment signaler un <span class="nw">problème ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
           <div class="qa-body" id="r5" role="region" aria-labelledby="q5">
-            <p>Remplissez le formulaire <a data-issue="probleme" href="https://github.com/FELTRINCyril/Harvie-releases/issues/new?template=probleme.yml">Signaler un problème</a>, avec votre version de Harvie (Réglages &gt; À propos de Harvie), celle d'iOS, le site concerné et ce qui s'est passé.</p>
+            <p>Remplissez le formulaire <a data-issue="probleme" href="https://github.com/FELTRINCyril/Harvie-releases/issues/new?template=probleme.yml">Signaler un problème</a>, avec votre version de Harvie (sur Mac : Réglages &gt; Général &gt; Application), celle de macOS, le site concerné et ce qui s'est passé.</p>
             <p>Ces messages sont publics : n'y mettez jamais de mot de passe, de cookie ni de lien privé (message, compte, lien de partage personnel).</p>
           </div>
         </div>
@@ -437,12 +463,12 @@
       <img src="assets/img/harvie-icon.svg" alt="" width="72" height="72" loading="lazy">
       <h2 id="titre-final">Prêt pour la <span class="nw">récolte ?</span></h2>
       <div class="download">
-        <a class="btn btn-primary js-download" href="https://github.com/FELTRINCyril/Harvie-releases/releases/latest">
+        <a class="btn btn-primary js-download-mac" href="https://github.com/FELTRINCyril/Harvie-releases/releases/latest">
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
-          Télécharger pour iPhone
+          Télécharger pour Mac
         </a>
-        <p class="download-meta js-download-meta">Dernière version sur GitHub</p>
-        <p class="download-req">iOS 26 - iPhone - Gratuit</p>
+        <p class="download-meta js-download-meta-mac">Dernière version sur GitHub</p>
+        <p class="download-req">macOS 26 - Gratuit - Version iPhone bientôt disponible</p>
         <p class="platform-note js-platform-note" hidden></p>
       </div>
     </section>
@@ -455,7 +481,7 @@
         <div>
           <h2 class="footer-h">Télécharger</h2>
           <ul>
-            <li><a class="js-download" href="https://github.com/FELTRINCyril/Harvie-releases/releases/latest">Dernière version</a></li>
+            <li><a class="js-download-mac" href="https://github.com/FELTRINCyril/Harvie-releases/releases/latest">Harvie pour Mac</a></li>
             <li><a href="versions.html">Toutes les versions</a></li>
             <li><a class="js-notes" href="versions.html">Notes de version</a></li>
           </ul>
@@ -470,7 +496,7 @@
         </div>
         <div class="footer-legal">
           <h2 class="footer-h">Licences</h2>
-          <p>Harvie utilise yt-dlp (Unlicense), gallery-dl (GPL-2.0), FFmpeg (LGPL) et Python. La liste des composants et de leurs licences est dans l'app : Réglages &gt; À propos de Harvie.</p>
+          <p>Harvie utilise yt-dlp (Unlicense), gallery-dl (GPL-2.0), FFmpeg (LGPL) et Python. Harvie pour Mac utilise aussi Sparkle (MIT) pour ses mises à jour. La liste des composants et de leurs licences est dans l'app : Réglages &gt; Général &gt; Composants et licences.</p>
         </div>
       </div>
       <p class="footer-note">Harvie n'est affilié à aucun des sites cités ni à leurs éditeurs, et ne fournit aucun contenu.</p>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mises a jour de Harvie pour Mac (Sparkle). Ecrit par scripts/mac-publish.sh du depot du
+     code : ne pas modifier a la main. -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Harvie</title>
+    <link>https://feltrincyril.github.io/Harvie-releases/</link>
+    <description>Versions de Harvie pour Mac</description>
+    <language>fr</language>
+    <!-- versions : la plus recente en premier -->
+  </channel>
+</rss>

@@ -24,7 +24,7 @@ body:
     id: version-harvie
     attributes:
       label: Version de Harvie (facultatif)
-      description: Dans Harvie, Réglages > À propos de Harvie.
+      description: "Sur Mac : Réglages > Général > Application. Sur iPhone : Réglages > À propos de Harvie."
       placeholder: "1.0"
     validations:
       required: false
@@ -32,8 +32,8 @@ body:
   - type: input
     id: version-ios
     attributes:
-      label: Version d'iOS (facultatif)
-      placeholder: "iOS 26.7.3"
+      label: Version de macOS ou d'iOS (facultatif)
+      placeholder: "macOS 26"
     validations:
       required: false
 
