@@ -9,6 +9,15 @@
     <language>fr</language>
     <!-- versions : la plus recente en premier -->
     <item>
+      <title>Harvie 1.2</title>
+      <pubDate>Thu, 03 Dec 2026 12:00:45 GMT</pubDate>
+      <sparkle:version>122</sparkle:version>
+      <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://feltrincyril.github.io/Harvie-releases/versions.html#v1.2</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/FELTRINCyril/Harvie-releases/releases/download/v1.2/Harvie-1.2.dmg" length="97630008" type="application/octet-stream" sparkle:edSignature="Pj3cRHvSwJ8oiPDq0HvWLaiiWMMwsgFQn0T4DAyplhk9LzHh12FEqccovmY6+Luw9Gw7uxI7elixujubrnycAA=="/>
+    </item>
+    <item>
       <title>Harvie 1.1</title>
       <pubDate>Thu, 03 Dec 2026 10:46:40 GMT</pubDate>
       <sparkle:version>121</sparkle:version>
