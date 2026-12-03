@@ -8,5 +8,14 @@
     <description>Versions de Harvie pour Mac</description>
     <language>fr</language>
     <!-- versions : la plus recente en premier -->
+    <item>
+      <title>Harvie 1.1</title>
+      <pubDate>Thu, 03 Dec 2026 10:46:40 GMT</pubDate>
+      <sparkle:version>121</sparkle:version>
+      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://feltrincyril.github.io/Harvie-releases/versions.html#v1.1</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/FELTRINCyril/Harvie-releases/releases/download/v1.1/Harvie-1.1.dmg" length="96895972" type="application/octet-stream" sparkle:edSignature="8jhqmELZh55/p+x6EI8MRZHrCASnMSC51ivd7eoRkGLv95iNp6UctbajkiDdGjGNgChGtlniWvl5ib5naZbJDA=="/>
+    </item>
   </channel>
 </rss>
